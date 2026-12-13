@@ -1,184 +1,118 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Beginner-friendly guides to HTML, CSS, JavaScript, and basic Linux networking.">
-  <meta name="theme-color" content="#101827">
-  <title>Dev & Linux Field Guide</title>
+  <meta name="description" content="An interactive beginner-to-practical Linux networking guide with lessons, commands, exercises, and a simulated terminal.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Linux Networking Academy</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="Dev and Linux Field Guide home"><span class="brand-mark">&lt;/&gt;</span><span>Field<span class="brand-accent">Guide</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">☰</button>
-    <nav id="primaryNav" class="nav">
-      <a href="#html">HTML</a><a href="#css">CSS</a><a href="#javascript">JavaScript</a><a href="#linux">Linux Networking</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">☼</button>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#home"><span class="brand-icon">⌘</span><span>Linux<span class="brand-green">Net</span><small>NETWORKING ACADEMY</small></span></a>
+    <div class="side-label">LEARNING PATH</div>
+    <nav id="moduleNav" class="module-nav" aria-label="Course modules">
+      <button class="nav-item active" data-module="0"><span>01</span> Networking fundamentals</button>
+      <button class="nav-item" data-module="1"><span>02</span> Network interfaces</button>
+      <button class="nav-item" data-module="2"><span>03</span> IP configuration</button>
+      <button class="nav-item" data-module="3"><span>04</span> Connectivity testing</button>
+      <button class="nav-item" data-module="4"><span>05</span> DNS basics</button>
+      <button class="nav-item" data-module="5"><span>06</span> Routing & gateways</button>
+      <button class="nav-item" data-module="6"><span>07</span> Monitoring & ports</button>
+      <button class="nav-item" data-module="7"><span>08</span> Troubleshooting</button>
     </nav>
-  </header>
+    <div class="sidebar-bottom">
+      <div class="progress-label"><span>YOUR PROGRESS</span><b id="progressText">0%</b></div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <button class="side-tool" id="terminalShortcut">▣ <span>Terminal lab</span><kbd>⌘ T</kbd></button>
+      <button class="side-tool" id="referenceShortcut">⌕ <span>Command reference</span></button>
+      <div class="sidebar-note">Learn it. Test it. Understand it.</div>
+    </div>
+  </aside>
 
-  <main id="main">
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow"><span class="status-dot"></span> BEGINNER-FRIENDLY TECH NOTES</p>
-        <h1>Learn the basics.<br><span class="gradient-text">Build real skills.</span></h1>
-        <p class="hero-copy">A practical field guide to web development and Linux networking. Short explanations, useful examples, and commands you can try yourself.</p>
-        <div class="hero-actions"><a class="button primary" href="#learning-path">Start learning <span>→</span></a><a class="button secondary" href="#linux">Explore Linux commands</a></div>
-        <div class="hero-meta"><span>✦ 4 learning topics</span><span>⌘ Copy-ready examples</span><span>◷ Self-paced</span></div>
+  <div class="app">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+      <div class="breadcrumbs"><span>COURSE</span><i>/</i><b id="crumbTitle">Networking fundamentals</b></div>
+      <div class="top-actions">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search lessons or commands..." autocomplete="off"><kbd>/</kbd></label>
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☼</button>
       </div>
-      <div class="terminal-card" aria-label="Example terminal output">
-        <div class="terminal-top"><div class="traffic"><i></i><i></i><i></i></div><span>user@linux: ~</span><span>•••</span></div>
-        <div class="terminal-body">
-          <p><span class="terminal-muted">user@linux:~$</span> ip address</p>
-          <p class="terminal-output">2: enp2s0: &lt;BROADCAST,MULTICAST,UP&gt;</p>
-          <p class="terminal-output indent">inet <b>192.168.1.25</b>/24</p>
-          <p><span class="terminal-muted">user@linux:~$</span> ping -c 3 example.com</p>
-          <p class="terminal-success">64 bytes from example.com: time=24 ms</p>
-          <p><span class="terminal-muted">user@linux:~$</span> <span class="cursor"></span></p>
+      <div class="search-results" id="searchResults"></div>
+    </header>
+
+    <main id="main">
+      <section class="welcome" id="home">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="live-dot"></span> LINUX SYSTEM ADMINISTRATION / BEGINNER TRACK</div>
+          <h1>Understand your<br><em>network.</em></h1>
+          <p>Learn how Linux connects to networks, communicates with other devices, and diagnoses connection problems. One practical lesson at a time.</p>
+          <div class="welcome-actions"><button class="btn btn-primary" id="continueBtn">Continue learning <span>→</span></button><span class="course-meta">8 MODULES <b>·</b> HANDS-ON PRACTICE</span></div>
         </div>
-      </div>
-    </section>
-
-    <section class="stats" id="learning-path">
-      <div><strong>01</strong><span>Structure a webpage</span></div><div><strong>02</strong><span>Style the layout</span></div><div><strong>03</strong><span>Add interactions</span></div><div><strong>04</strong><span>Understand networks</span></div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading"><div><p class="eyebrow">YOUR LEARNING PATH</p><h2>Choose a topic</h2></div><p>Start with the fundamentals, then experiment with the examples.</p></div>
-      <div class="topic-grid">
-        <a class="topic-card html-card" href="#html"><span class="topic-icon">&lt;/&gt;</span><span class="topic-number">01 / WEB</span><h3>HTML</h3><p>Build the structure and meaning of a webpage using elements and semantic tags.</p><span class="card-link">Read guide ↗</span></a>
-        <a class="topic-card css-card" href="#css"><span class="topic-icon">✳</span><span class="topic-number">02 / WEB</span><h3>CSS</h3><p>Control colors, spacing, typography, layouts, and responsive design.</p><span class="card-link">Read guide ↗</span></a>
-        <a class="topic-card js-card" href="#javascript"><span class="topic-icon">JS</span><span class="topic-number">03 / WEB</span><h3>JavaScript</h3><p>Make pages interactive with variables, functions, events, and the DOM.</p><span class="card-link">Read guide ↗</span></a>
-        <a class="topic-card linux-card" href="#linux"><span class="topic-icon">$_</span><span class="topic-number">04 / LINUX</span><h3>Basic Networking</h3><p>Inspect network interfaces, IP addresses, connectivity, DNS, and routes.</p><span class="card-link">Read guide ↗</span></a>
-      </div>
-    </section>
-
-    <section class="section guide-section" id="html">
-      <div class="guide-title"><span class="section-index">01</span><div><p class="eyebrow">WEB DEVELOPMENT / FUNDAMENTALS</p><h2>HTML <span class="muted">— Page structure</span></h2></div></div>
-      <p class="lead">HTML (HyperText Markup Language) describes the content and structure of a webpage. It tells the browser what each part of the page represents.</p>
-      <div class="two-col">
-        <div><h3>Common HTML elements</h3><ul class="clean-list"><li><code>&lt;h1&gt; to &lt;h6&gt;</code><span>Headings, from most to least important.</span></li><li><code>&lt;p&gt;</code><span>A paragraph of text.</span></li><li><code>&lt;a&gt;</code><span>A link to another page or resource.</span></li><li><code>&lt;img&gt;</code><span>Displays an image. Add useful alt text.</span></li><li><code>&lt;ul&gt; / &lt;ol&gt;</code><span>Unordered and ordered lists.</span></li><li><code>&lt;section&gt; / &lt;nav&gt;</code><span>Semantic sections and navigation.</span></li></ul></div>
-        <div class="code-panel"><div class="code-head"><span>index.html</span><button class="copy-btn" data-copy="htmlCode">Copy</button></div><pre><code id="htmlCode">&lt;!doctype html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;title&gt;My First Page&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;Hello, world!&lt;/h1&gt;
-  &lt;p&gt;I am learning HTML.&lt;/p&gt;
-  &lt;a href="https://example.com"&gt;
-    Visit example
-  &lt;/a&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre></div>
-      </div>
-      <div class="tip"><strong>Remember</strong><span>HTML is for structure and meaning. Use CSS for presentation and JavaScript for behavior.</span></div>
-    </section>
-
-    <section class="section guide-section" id="css">
-      <div class="guide-title"><span class="section-index">02</span><div><p class="eyebrow">WEB DEVELOPMENT / PRESENTATION</p><h2>CSS <span class="muted">— Visual design</span></h2></div></div>
-      <p class="lead">CSS (Cascading Style Sheets) controls how HTML elements look. A rule usually contains a selector and one or more declarations.</p>
-      <div class="two-col">
-        <div><h3>CSS concepts</h3><ul class="clean-list"><li><code>Selector</code><span>Chooses which HTML elements to style.</span></li><li><code>Property</code><span>The feature you want to change, like color.</span></li><li><code>Value</code><span>The setting for a property, like navy.</span></li><li><code>Box model</code><span>Content, padding, border, and margin.</span></li><li><code>Flexbox</code><span>Useful for arranging items in one direction.</span></li><li><code>Grid</code><span>Useful for two-dimensional layouts.</span></li></ul></div>
-        <div class="code-panel"><div class="code-head"><span>styles.css</span><button class="copy-btn" data-copy="cssCode">Copy</button></div><pre><code id="cssCode">/* Select all paragraph elements */
-p {
-  color: #334155;
-  font-size: 1rem;
-  line-height: 1.7;
-}
-
-/* A reusable class */
-.card {
-  padding: 1.5rem;
-  border-radius: 12px;
-  background: #f1f5f9;
-}
-
-/* A simple responsive layout */
-.cards {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-}</code></pre></div>
-      </div>
-      <div class="tip"><strong>Responsive design</strong><span>Use flexible layouts and media queries so your page works on phones, tablets, and desktops.</span></div>
-    </section>
-
-    <section class="section guide-section" id="javascript">
-      <div class="guide-title"><span class="section-index">03</span><div><p class="eyebrow">WEB DEVELOPMENT / INTERACTION</p><h2>JavaScript <span class="muted">— Page behavior</span></h2></div></div>
-      <p class="lead">JavaScript is a programming language that adds behavior to webpages. It can respond to clicks, update content, validate forms, and work with data.</p>
-      <div class="two-col">
-        <div><h3>Core concepts</h3><ul class="clean-list"><li><code>let / const</code><span>Store values in variables.</span></li><li><code>if / else</code><span>Run code based on a condition.</span></li><li><code>function</code><span>Group reusable instructions.</span></li><li><code>Array</code><span>Store an ordered collection of values.</span></li><li><code>DOM</code><span>Access and change webpage elements.</span></li><li><code>Event</code><span>React to actions such as clicks or typing.</span></li></ul></div>
-        <div class="code-panel"><div class="code-head"><span>script.js</span><button class="copy-btn" data-copy="jsCode">Copy</button></div><pre><code id="jsCode">const button = document.querySelector("#helloBtn");
-const output = document.querySelector("#output");
-
-button.addEventListener("click", () => {
-  output.textContent = "JavaScript is working!";
-});</code></pre></div>
-      </div>
-      <div class="demo-box"><div><span class="demo-label">TRY IT YOURSELF</span><h3>Click the button</h3><p id="demoOutput" aria-live="polite">The message will appear here.</p></div><button class="button primary" id="demoButton">Run JavaScript</button></div>
-      <div class="tip"><strong>Good habit</strong><span>Use <code>const</code> by default. Use <code>let</code> when a variable needs to be reassigned. Avoid <code>var</code> in modern beginner examples.</span></div>
-    </section>
-
-    <section class="section guide-section linux-section" id="linux">
-      <div class="guide-title"><span class="section-index">04</span><div><p class="eyebrow">LINUX / NETWORK FUNDAMENTALS</p><h2>Basic Networking</h2></div></div>
-      <p class="lead">Linux provides command-line tools for checking your network connection and troubleshooting common problems. These examples work on many distributions, although some tools may need to be installed.</p>
-      <div class="notice"><strong>Safe practice:</strong> These commands are for viewing information and testing connectivity. Only inspect networks and devices you own or have permission to manage.</div>
-      <h3 class="subheading">Essential networking commands</h3>
-      <div class="command-list">
-        <article class="command"><div><h4>1. Show network interfaces</h4><p>Lists network devices and their current state.</p></div><div class="command-code"><code>ip link</code><button class="copy-btn" data-copy-text="ip link">Copy</button></div></article>
-        <article class="command"><div><h4>2. Show IP addresses</h4><p>Displays IPv4 and IPv6 addresses assigned to interfaces.</p></div><div class="command-code"><code>ip address</code><button class="copy-btn" data-copy-text="ip address">Copy</button></div></article>
-        <article class="command"><div><h4>3. View the routing table</h4><p>Shows where your computer sends network traffic.</p></div><div class="command-code"><code>ip route</code><button class="copy-btn" data-copy-text="ip route">Copy</button></div></article>
-        <article class="command"><div><h4>4. Test connectivity</h4><p>Sends three test packets to a domain name.</p></div><div class="command-code"><code>ping -c 3 example.com</code><button class="copy-btn" data-copy-text="ping -c 3 example.com">Copy</button></div></article>
-        <article class="command"><div><h4>5. Check DNS resolution</h4><p>Looks up the IP address associated with a domain.</p></div><div class="command-code"><code>getent hosts example.com</code><button class="copy-btn" data-copy-text="getent hosts example.com">Copy</button></div></article>
-        <article class="command"><div><h4>6. Show listening ports</h4><p>Lists sockets and listening services on your machine.</p></div><div class="command-code"><code>ss -tuln</code><button class="copy-btn" data-copy-text="ss -tuln">Copy</button></div></article>
-        <article class="command"><div><h4>7. Show network path</h4><p>Displays the hops packets take toward a destination. The tool may need installation.</p></div><div class="command-code"><code>tracepath example.com</code><button class="copy-btn" data-copy-text="tracepath example.com">Copy</button></div></article>
-        <article class="command"><div><h4>8. NetworkManager status</h4><p>Shows connection status when NetworkManager is in use.</p></div><div class="command-code"><code>nmcli device status</code><button class="copy-btn" data-copy-text="nmcli device status">Copy</button></div></article>
-      </div>
-
-      <h3 class="subheading">Understand the basics</h3>
-      <div class="concept-grid">
-        <div class="concept"><span>IP</span><h4>IP address</h4><p>A numerical address used to identify an interface on an IP network, such as <code>192.168.1.20</code>.</p></div>
-        <div class="concept"><span>DNS</span><h4>Domain Name System</h4><p>Translates domain names, such as <code>example.com</code>, into IP addresses.</p></div>
-        <div class="concept"><span>DHCP</span><h4>Dynamic Host Configuration Protocol</h4><p>Automatically provides devices with network settings, commonly including an IP address and gateway.</p></div>
-        <div class="concept"><span>GW</span><h4>Default gateway</h4><p>The router or next hop your device normally uses to reach other networks.</p></div>
-        <div class="concept"><span>LAN</span><h4>Local Area Network</h4><p>A network connecting devices in a limited area, such as a home, lab, or office.</p></div>
-        <div class="concept"><span>WAN</span><h4>Wide Area Network</h4><p>A network spanning a large geographic area. The internet is the best-known example.</p></div>
-      </div>
-
-      <h3 class="subheading">A simple troubleshooting flow</h3>
-      <div class="steps">
-        <div class="step"><b>01</b><div><h4>Is the interface up?</h4><code>ip link</code><p>Look for the interface you are using and check whether it is UP.</p></div></div>
-        <div class="step"><b>02</b><div><h4>Does it have an IP address?</h4><code>ip address</code><p>Check whether the interface has an expected address.</p></div></div>
-        <div class="step"><b>03</b><div><h4>Is there a default route?</h4><code>ip route</code><p>Look for a line beginning with <code>default via</code>.</p></div></div>
-        <div class="step"><b>04</b><div><h4>Can you reach an IP?</h4><code>ping -c 3 1.1.1.1</code><p>If this works but a domain does not, DNS may be the issue.</p></div></div>
-        <div class="step"><b>05</b><div><h4>Can DNS resolve a name?</h4><code>getent hosts example.com</code><p>If name resolution fails, check your DNS configuration.</p></div></div>
-      </div>
-      <div class="warning"><strong>Note about ping:</strong> Some networks block ICMP traffic. A failed ping alone does not prove that a host or service is offline.</div>
-    </section>
-
-    <section class="section quiz-section">
-      <div class="section-heading"><div><p class="eyebrow">QUICK KNOWLEDGE CHECK</p><h2>Test what you learned</h2></div><p>Choose an answer to check your understanding.</p></div>
-      <div class="quiz-card">
-        <p class="quiz-count">QUESTION 01 / 03</p><h3 id="quizQuestion">Which language defines the structure of a webpage?</h3>
-        <div id="quizOptions" class="quiz-options">
-          <button class="quiz-option" data-answer="wrong">CSS</button><button class="quiz-option" data-answer="correct">HTML</button><button class="quiz-option" data-answer="wrong">JavaScript</button>
+        <div class="network-art" aria-label="Illustration of a Linux computer connected to a router and the internet">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="net-node node-cloud"><span>☁</span><small>INTERNET</small></div>
+          <div class="net-line line-one"></div><div class="net-line line-two"></div>
+          <div class="net-node node-router"><span>⌁</span><small>ROUTER</small></div>
+          <div class="net-line line-three"></div>
+          <div class="net-node node-linux"><span>$_</span><small>LINUX PC</small></div>
+          <div class="net-caption"><i></i> NETWORK MAP / EXAMPLE</div>
         </div>
-        <p id="quizFeedback" class="quiz-feedback" aria-live="polite">Select an answer to continue.</p>
-        <button class="button secondary" id="nextQuestion" disabled>Next question →</button>
-      </div>
-    </section>
+      </section>
 
-    <section class="footer-cta">
-      <p class="eyebrow">KEEP PRACTICING</p><h2>Small steps build strong foundations.</h2><p>Try the commands in your own Linux environment and build a small webpage from scratch.</p><a class="button primary" href="#main">Back to top ↑</a>
-    </section>
-  </main>
-  <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">&lt;/&gt;</span><span>Field<span class="brand-accent">Guide</span></span></a><p>Made for learning. Practice safely and keep exploring.</p><span>© <span id="year"></span> Dev & Linux Field Guide</span></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <section class="overview">
+        <div class="overview-card"><span class="overview-icon green">▤</span><div><b id="completedCount">0 / 8</b><small>Modules completed</small></div></div>
+        <div class="overview-card"><span class="overview-icon blue">⌘</span><div><b>20+</b><small>Essential commands</small></div></div>
+        <div class="overview-card"><span class="overview-icon purple">◎</span><div><b>8</b><small>Practical modules</small></div></div>
+        <div class="overview-card"><span class="overview-icon orange">✓</span><div><b>Beginner</b><small>Recommended level</small></div></div>
+      </section>
+
+      <section class="content-layout">
+        <article class="lesson-area">
+          <div class="lesson-topline"><span class="lesson-tag" id="lessonTag">MODULE 01</span><span class="read-time" id="readTime">5 MIN READ</span></div>
+          <h2 id="lessonTitle">Networking fundamentals</h2>
+          <p class="lesson-intro" id="lessonIntro"></p>
+          <div id="lessonContent"></div>
+          <div class="lesson-footer">
+            <button class="btn btn-outline" id="prevBtn">← Previous</button>
+            <button class="btn btn-primary" id="completeBtn">Mark as complete ✓</button>
+            <button class="btn btn-outline" id="nextBtn">Next lesson →</button>
+          </div>
+        </article>
+        <aside class="right-rail">
+          <div class="rail-card">
+            <div class="rail-heading">IN THIS MODULE <span>☷</span></div>
+            <div id="moduleContents" class="module-contents"></div>
+          </div>
+          <div class="rail-card tip-card"><span class="tip-symbol">✦</span><b>Learning tip</b><p>Don't just memorize commands. Run them, read the output, and understand what your system is telling you.</p></div>
+          <div class="rail-card safe-card"><span>⌑</span><b>Practice safely</b><p>Only test systems and networks you own or have permission to inspect.</p></div>
+        </aside>
+      </section>
+
+      <section class="terminal-section" id="terminal">
+        <div class="terminal-heading"><div><div class="eyebrow">INTERACTIVE PRACTICE</div><h2>Linux terminal lab</h2><p>Try a command and inspect a sample response. This is a simulator, not a real system shell.</p></div><span class="lab-badge"><i></i> SIMULATED ENVIRONMENT</span></div>
+        <div class="terminal-window">
+          <div class="terminal-titlebar"><div class="traffic"><i></i><i></i><i></i></div><span>student@linux-lab: ~</span><button id="clearTerminal">CLEAR</button></div>
+          <div class="terminal-output" id="terminalOutput" aria-live="polite"><p class="terminal-welcome">Welcome to Linux Networking Academy terminal lab.</p><p>Type <code>help</code> to see available practice commands.</p></div>
+          <form class="terminal-inputline" id="terminalForm"><label for="terminalInput">student@linux-lab:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Enter a simulated Linux command"><button type="submit">RUN ↵</button></form>
+        </div>
+        <div class="terminal-hints"><span>TRY:</span><button data-command="ip addr">ip addr</button><button data-command="ip route">ip route</button><button data-command="ping -c 3 example.com">ping -c 3 example.com</button><button data-command="ss -tuln">ss -tuln</button><button data-command="help">help</button></div>
+      </section>
+
+      <section class="reference-section" id="reference">
+        <div class="reference-heading"><div><div class="eyebrow">QUICK LOOKUP</div><h2>Command reference</h2><p>A compact list of useful Linux networking commands.</p></div><input id="commandFilter" type="search" placeholder="Filter commands..."></div>
+        <div class="reference-table-wrap"><table><thead><tr><th>COMMAND</th><th>WHAT IT DOES</th><th>EXAMPLE</th></tr></thead><tbody id="commandRows"></tbody></table></div>
+      </section>
+
+      <section class="quiz-section" id="quiz">
+        <div class="quiz-copy"><div class="eyebrow">CHECK YOUR KNOWLEDGE</div><h2>Quick knowledge check</h2><p>Answer a few questions to reinforce what you've learned.</p></div>
+        <div class="quiz-box"><div class="quiz-progress"><span id="quizStep">QUESTION 1 OF 3</span><span id="quizScore"></span></div><h3 id="quizQuestion"></h3><div id="quizAnswers" class="quiz-answers"></div><p id="quizFeedback" aria-live="polite"></p><button class="btn btn-primary" id="quizNext" disabled>Next question →</button></div>
+      </section>
+      <footer><a class="brand footer-brand" href="#home"><span class="brand-icon">⌘</span><span>Linux<span class="brand-green">Net</span></span></a><p>Built for curious Linux learners. Practice responsibly.</p><span>© <span id="year"></span> Linux Networking Academy</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
 </body>
 </html>
